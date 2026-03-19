@@ -1,0 +1,120 @@
+.toolbar-btn {
+  background-color: transparent !important;
+}
+
+.toolbar-btn:hover,
+.toolbar-btn:focus,
+.toolbar-btn:active {
+  background-color: transparent !important;
+}
+
+.data-table-batch-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.data-table-batch-text {
+  color: var(--app-text-primary);
+}
+
+.tanstack-table-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tanstack-table-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border: 1px solid var(--dt-border-color);
+  border-radius: var(--app-radius-sm);
+  background: var(--dt-toolbar-bg);
+}
+
+.tanstack-table-search {
+  display: flex;
+  align-items: center;
+  gap: 8px 0;
+  flex: 1;
+}
+
+.tanstack-table-toolbar-extra {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.tanstack-table-title {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.tanstack-table-container {
+  overflow: auto;
+  border: 1px solid var(--dt-border-color);
+  border-radius: var(--app-radius-sm);
+  background: var(--dt-cell-bg);
+}
+
+.tanstack-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.tanstack-table th,
+.tanstack-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--dt-border-color);
+  background: var(--dt-cell-bg);
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+.tanstack-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--dt-header-bg);
+  color: var(--dt-header-text);
+  font-weight: 600;
+}
+
+.tanstack-table .is-fixed-left {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--dt-sticky-bg);
+}
+
+.tanstack-table .is-fixed-right {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  background: var(--dt-sticky-bg);
+}
+
+.tanstack-table tbody tr:hover td {
+  background: var(--dt-row-hover-bg);
+}
+
+.tanstack-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tanstack-table-empty {
+  padding: 40px 0;
+  color: var(--dt-empty-text);
+}
+
+.tanstack-table-footer {
+  display: flex;
+  justify-content: flex-end;
+}
