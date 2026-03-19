@@ -1,5 +1,5 @@
-﻿import { useState } from 'react'
-import { Layout, Typography, theme, Card } from 'antd'
+import { Suspense, useState } from 'react'
+import { Card, Layout, Skeleton, Typography, theme } from 'antd'
 import { Outlet } from '@tanstack/react-router'
 import { APP_NAME } from '@/app/config/app-config'
 import BreadcrumbNav from '@/app/layouts/components/BreadcrumbNav'
@@ -90,7 +90,19 @@ function AppLayout() {
                 boxShadow: 'none',
               }}
             >
-              <Outlet />
+              <Suspense
+                fallback={
+                  <div
+                    style={{
+                      padding: token.paddingLG,
+                    }}
+                  >
+                    <Skeleton active paragraph={{ rows: 8 }} />
+                  </div>
+                }
+              >
+                <Outlet />
+              </Suspense>
             </Card>
           </Content>
         </Layout>

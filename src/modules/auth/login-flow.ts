@@ -5,7 +5,7 @@ interface LoginFlowDeps {
   setToken: (token: string, refreshToken: string) => void
   setId: (id: string) => void
   notifySuccess: (message: string) => void
-  navigate: (to: string, options?: { replace?: boolean }) => Promise<void>
+  navigate: (href: string, options?: { replace?: boolean }) => Promise<void>
 }
 
 interface SubmitLoginFlowOptions {

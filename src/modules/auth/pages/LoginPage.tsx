@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { Button, Card, Form, Input, Typography, message, theme } from 'antd'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
@@ -23,8 +23,12 @@ function LoginPage() {
   const [loading, setLoading] = useState(false)
   const { token } = useToken()
   const navigate = useNavigate()
-  const searchStr = useRouterState({ select: (state) => state.location.searchStr })
-  const searchParams = useMemo(() => new URLSearchParams(searchStr), [searchStr])
+  const redirect = useRouterState({
+    select: (state) => {
+      const value = state.location.search.redirect
+      return typeof value === 'string' ? value : null
+    },
+  })
   const setToken = useSessionStore((state) => state.setToken)
   const setId = useUserStore((state) => state.setId)
 
@@ -33,7 +37,7 @@ function LoginPage() {
       setLoading(true)
       await submitLoginFlow({
         values,
-        redirect: searchParams.get('redirect'),
+        redirect,
         deps: {
           authenticate: login,
           setToken,
@@ -41,8 +45,8 @@ function LoginPage() {
           notifySuccess: (content) => {
             message.success(content)
           },
-          navigate: async (to, options) => {
-            await navigate({ to, replace: options?.replace })
+          navigate: async (href, options) => {
+            await navigate({ href, replace: options?.replace })
           },
         },
       })

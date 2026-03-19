@@ -1,4 +1,5 @@
 import { redirect } from '@tanstack/react-router'
+import { buildRedirectTarget } from '@/core/auth/redirect-target'
 import { getCurrentUser } from '@/modules/user/api'
 import type { User } from '@/modules/user/contracts'
 import type { AppRouterContext } from './context'
@@ -18,13 +19,6 @@ interface CurrentUserRequestTask {
 }
 
 let currentUserRequest: CurrentUserRequestTask | null = null
-
-const buildRedirectTarget = (location: AppBeforeLoadOptions['location']) => {
-  const pathname = location.pathname || '/'
-  const search = typeof location.searchStr === 'string' ? location.searchStr : ''
-  const hash = typeof location.hash === 'string' ? location.hash : ''
-  return `${pathname}${search}${hash}`
-}
 
 const toLogin = (redirectPath: string) => {
   throw redirect({

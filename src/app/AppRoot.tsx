@@ -6,6 +6,7 @@ import ErrorBoundary from '@/app/ErrorBoundary'
 import { QueryProvider } from '@/app/providers/query-provider'
 import { queryClient } from '@/app/providers/query-client'
 import { router } from '@/app/router'
+import { buildRedirectTarget } from '@/core/auth/redirect-target'
 import { useSessionStore } from '@/core/auth/session-store'
 import { registerLogoutHandler } from '@/core/auth/session-manager'
 import { useUserStore } from '@/core/auth/user-store'
@@ -91,7 +92,7 @@ function RuntimeBootstrap() {
         return
       }
 
-      const redirect = `${pathname}${searchStr}${hash}`
+      const redirect = buildRedirectTarget({ pathname, searchStr, hash })
 
       void router.navigate({
         to: '/login',

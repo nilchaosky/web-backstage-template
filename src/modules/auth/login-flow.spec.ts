@@ -10,6 +10,9 @@ describe('login-flow', () => {
 
   it('uses internal redirect paths as-is', () => {
     expect(resolvePostLoginRedirect('/permission/user?page=2')).toBe('/permission/user?page=2')
+    expect(resolvePostLoginRedirect('/permission/user?page=2#tab')).toBe(
+      '/permission/user?page=2#tab'
+    )
   })
 
   it('rejects non-internal redirect targets', () => {
@@ -35,7 +38,7 @@ describe('login-flow', () => {
           username: 'tester',
           password: '123456',
         },
-        redirect: '/permission/user?page=2',
+        redirect: '/permission/user?page=2#tab',
         deps: {
           authenticate,
           setToken,
@@ -53,6 +56,6 @@ describe('login-flow', () => {
     expect(setToken).toHaveBeenCalledWith('access-token', 'refresh-token')
     expect(setId).toHaveBeenCalledWith('user-1')
     expect(notifySuccess).toHaveBeenCalledWith('登录成功')
-    expect(navigate).toHaveBeenCalledWith('/permission/user?page=2', { replace: true })
+    expect(navigate).toHaveBeenCalledWith('/permission/user?page=2#tab', { replace: true })
   })
 })

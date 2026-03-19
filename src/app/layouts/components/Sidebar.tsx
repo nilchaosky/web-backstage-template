@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useLocation, useNavigate } from '@tanstack/react-router'
 import { Layout, Menu, Tooltip } from 'antd'
@@ -12,7 +12,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
-import { appMenuConfig } from '@/app/router'
+import { appMenuConfig, router } from '@/app/router'
 import {
   createRouteMap,
   filterMenuByPermission,
@@ -46,6 +46,10 @@ interface MenuConfig {
   children?: MenuConfig[]
 }
 
+const preloadMenuRoute = (path: string) => {
+  void router.preloadRoute({ to: path }).catch(() => undefined)
+}
+
 const toMenuItems = (items: MenuConfig[]): MenuProps['items'] => {
   return items.map((item) => {
     if (item.children && item.children.length > 0) {
@@ -59,7 +63,14 @@ const toMenuItems = (items: MenuConfig[]): MenuProps['items'] => {
 
     return {
       key: item.key,
-      label: item.label,
+      label: (
+        <span
+          onFocus={() => preloadMenuRoute(item.path)}
+          onMouseEnter={() => preloadMenuRoute(item.path)}
+        >
+          {item.label}
+        </span>
+      ),
       icon: item.icon ? iconMap[item.icon] : null,
     }
   })
@@ -148,6 +159,7 @@ function Sidebar({ collapsed, onCollapse }: SidebarProps) {
           onClick={({ key }) => {
             const route = routeMap[key]
             if (route) {
+              preloadMenuRoute(route)
               void navigate({ to: route })
             }
           }}

@@ -49,7 +49,7 @@ const createBeforeLoadContext = (options: BuildContextOptions = {}) => {
     location: {
       pathname: '/permission/user',
       searchStr: '?page=2',
-      hash: '#tab',
+      hash: 'tab',
     },
   } as unknown as BeforeLoadContext
 
